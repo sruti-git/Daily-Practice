@@ -1,0 +1,61 @@
+Largest Rectangular Area Histogram 
+
+import java.util.Scanner;
+class Node {
+    int data;
+    Node next;
+    Node(int d) { 
+        data = d;
+        next = null;
+        }
+}
+class LLStack {
+    Node top;
+    void push(int x) {
+        Node n = new Node(x);
+        n.next = top; 
+        top = n;
+        }
+    int pop() { 
+        if(top==null) 
+        return -1;
+        int x = top.data;
+        top = top.next; 
+        return x;
+        }
+    int peek() { 
+        if(top==null)
+        return -1;
+        return top.data;
+}
+    boolean isEmpty() { 
+        return top==null;
+        }
+}
+public class Main {
+    static int largestRectangle(int[] arr) {
+        LLStack st = new LLStack();
+        int maxArea = 0;
+        int n = arr.length;
+        for(int i=0;i<=n;i++){
+            int currHeight = (i==n)?0:arr[i];
+            while(!st.isEmpty() && currHeight < arr[st.peek()]){
+                int height = arr[st.pop()];
+                int width = st.isEmpty() ? i : i - st.peek() - 1;
+                int area = height * width;
+                maxArea = Math.max(maxArea, area);
+            }
+            st.push(i);
+        }
+        return maxArea;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0;i<n;i++) arr[i] = sc.nextInt();
+        System.out.println(largestRectangle(arr));
+        sc.close();
+    }
+}
