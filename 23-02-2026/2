@@ -1,0 +1,98 @@
+circular queue implementation
+
+import java.util.*;
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+class CircularQueueLL {
+    Node front = null;
+    Node rear = null;
+    void enqueue(int value) {
+        Node newNode = new Node(value);
+        if (front == null) {  
+            front = rear = newNode;
+            rear.next = front;   
+        } else {
+            rear.next = newNode;
+            rear = newNode;
+            rear.next = front;  
+        }
+        System.out.println("Inserted: " + value);
+    }
+    void dequeue() {
+        if (front == null) {
+            System.out.println("Queue is Empty");
+            return;
+        }
+        System.out.println("Deleted: " + front.data);
+        if (front == rear) {  
+            front = rear = null;
+        } else {
+            front = front.next;
+            rear.next = front;  
+        }
+    }
+    void peek() {
+        if (front == null) {
+            System.out.println("Queue is Empty");
+        } else {
+            System.out.println("Front Element: " + front.data);
+        }
+    }
+    void display() {
+        if (front == null) {
+            System.out.println("Queue is Empty");
+            return;
+        }
+        Node temp = front;
+        do {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        } while (temp != front);
+        System.out.println();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        CircularQueueLL queue = new CircularQueueLL();
+        int choice, value;
+        do {
+            System.out.println("\n1.Enqueue");
+            System.out.println("2.Dequeue");
+            System.out.println("3.Peek");
+            System.out.println("4.Display");
+            System.out.println("5.Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter value: ");
+                    value = sc.nextInt();
+                    queue.enqueue(value);
+                    break;
+                case 2:
+                    queue.dequeue();
+                    break;
+                case 3:
+                    queue.peek();
+                    break;
+                case 4:
+                    queue.display();
+                    break;
+                case 5:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice");
+            }
+        } while (choice != 5);
+        sc.close();
+    }
+}
