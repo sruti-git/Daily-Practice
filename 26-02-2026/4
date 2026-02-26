@@ -1,0 +1,46 @@
+display the elements of the queue without using a loop (recursion - based)
+
+import java.util.Scanner;
+class Node {
+    int data;
+    Node next;
+   Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+class QueueLL {
+    Node front = null;
+    Node rear = null;
+    void enqueue(int data) {
+        Node newNode = new Node(data);
+        if (rear == null) {
+            front = rear = newNode;
+        } else {
+            rear.next = newNode;
+            rear = newNode;
+        }
+    }
+    void display() {
+        displayRecursive(front);
+    }
+    void displayRecursive(Node temp) {
+        if (temp == null) {   
+            return;
+        }
+        System.out.print(temp.data + " ");
+        displayRecursive(temp.next);   
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        QueueLL q = new QueueLL();
+        int n = sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            int val = sc.nextInt();
+            q.enqueue(val);
+        }
+        q.display();
+    }
+}
