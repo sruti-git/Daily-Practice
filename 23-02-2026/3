@@ -1,0 +1,120 @@
+Double Ended Queue
+
+import java.util.*;
+class Node {
+    int data;
+    Node next, prev;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+        this.prev = null;
+    }
+}
+class DequeLL {
+    Node front = null;
+    Node rear = null;
+    void insertFront(int value) {
+        Node newNode = new Node(value);
+        if (front == null) {
+            front = rear = newNode;
+        } else {
+            newNode.next = front;
+            front.prev = newNode;
+            front = newNode;
+        }
+        System.out.println("Inserted at Front: " + value);
+    }
+    void insertRear(int value) {
+        Node newNode = new Node(value);
+        if (rear == null) {
+            front = rear = newNode;
+        } else {
+            rear.next = newNode;
+            newNode.prev = rear;
+            rear = newNode;
+        }
+        System.out.println("Inserted at Rear: " + value);
+    }
+    void deleteFront() {
+        if (front == null) {
+            System.out.println("Deque is Empty");
+            return;
+        }
+        System.out.println("Deleted from Front: " + front.data);
+        if (front == rear) {
+            front = rear = null;
+        } else {
+            front = front.next;
+            front.prev = null;
+        }
+    }
+    void deleteRear() {
+        if (rear == null) {
+            System.out.println("Deque is Empty");
+            return;
+        }
+        System.out.println("Deleted from Rear: " + rear.data);
+        if (front == rear) {
+            front = rear = null;
+        } else {
+            rear = rear.prev;
+            rear.next = null;
+        }
+    }
+    void display() {
+        if (front == null) {
+            System.out.println("Deque is Empty");
+            return;
+        }
+        Node temp = front;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        DequeLL deque = new DequeLL();
+        int choice, value;
+        do {
+            System.out.println("\n1.Insert Front");
+            System.out.println("2.Insert Rear");
+            System.out.println("3.Delete Front");
+            System.out.println("4.Delete Rear");
+            System.out.println("5.Display");
+            System.out.println("6.Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter value: ");
+                    value = sc.nextInt();
+                    deque.insertFront(value);
+                    break;
+                case 2:
+                    System.out.print("Enter value: ");
+                    value = sc.nextInt();
+                    deque.insertRear(value);
+                    break;
+                case 3:
+                    deque.deleteFront();
+                    break;
+                case 4:
+                    deque.deleteRear();
+                    break;
+                case 5:
+                    deque.display();
+                    break;
+                case 6:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice");
+            }
+        } while (choice != 6);
+        sc.close();
+    }
+}
