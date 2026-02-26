@@ -1,0 +1,83 @@
+Print first k elements without altering structure
+import java.util.Scanner;
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+class QueueLL {
+    Node front, rear;
+    QueueLL() {
+        front = rear = null;
+    }
+    boolean isEmpty() {
+        return front == null;
+    }
+    void enqueue(int data) {
+        Node newNode = new Node(data);
+        if (isEmpty()) {
+            front = rear = newNode;
+        } else {
+            rear.next = newNode;
+            rear = newNode;
+        }
+    }
+    int dequeue() {
+        if (isEmpty()) {
+            System.out.println("Queue is empty");
+            return -1;
+        }
+        int value = front.data;
+        front = front.next;
+        if (front == null) {
+            rear = null;
+        }
+        return value;
+    }
+    int size() {
+        int count = 0;
+        Node temp = front;
+        while (temp != null) {
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+    void display() {
+        Node temp = front;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+}
+public class Main {
+    static void printFirstK(QueueLL q, int k) {
+        int size = q.size();
+        int count = 0;
+        while (count < size) {
+            int value = q.dequeue();
+            if (count < k) {
+                System.out.print(value + " ");
+            }
+            q.enqueue(value);  
+            count++;
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        QueueLL q = new QueueLL();
+        int n = sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            q.enqueue(sc.nextInt());
+        }
+        int k = sc.nextInt();
+        printFirstK(q, k);
+        q.display();
+        sc.close();
+    }
+}
