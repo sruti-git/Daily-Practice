@@ -1,0 +1,67 @@
+evaluate an expression given  in prefix notation using a stack
+import java.util.Scanner;
+class Node {
+    int data;
+    Node next;
+  Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+class StackLL {
+    Node top;
+    public boolean isEmpty() {
+        return top == null;
+    }
+    public void push(int data) {
+        Node newNode = new Node(data);
+        newNode.next = top;
+        top = newNode;
+    }
+    public int pop() {
+        if (isEmpty()) {
+            System.out.println("Stack Underflow");
+            return -1;
+        }
+        int val = top.data;
+        top = top.next;
+        return val;
+    }
+}
+public class Main {
+    public static int evaluatePrefix(String exp) {
+        StackLL stack = new StackLL();
+        for (int i = exp.length() - 1; i >= 0; i--) {
+            char ch = exp.charAt(i);
+            if (Character.isDigit(ch)) {
+                stack.push(ch - '0');
+            }
+            else {
+                int operand1 = stack.pop();
+                int operand2 = stack.pop();
+                int result = 0;
+                switch (ch) {
+                    case '+':
+                        result = operand1 + operand2;
+                        break;
+                    case '-':
+                        result = operand1 - operand2;
+                        break;
+                    case '*':
+                        result = operand1 * operand2;
+                        break;
+                    case '/':
+                        result = operand1 / operand2;
+                        break;
+                }
+                stack.push(result);
+            }
+        }
+        return stack.pop();
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String exp = sc.nextLine();
+        int result = evaluatePrefix(exp);
+    }
+}
