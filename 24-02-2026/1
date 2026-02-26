@@ -1,0 +1,63 @@
+  Merge two sorted Linked list into a sorted list
+
+  import java.util.*;
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+public class Main {
+    static Node insert(Node head, int data) {
+        Node newNode = new Node(data);
+        if (head == null)
+            return newNode;
+        Node temp = head;
+        while (temp.next != null)
+            temp = temp.next;
+        temp.next = newNode;
+        return head;
+    }
+    static Node merge(Node head1, Node head2) {
+        Node dummy = new Node(0);
+        Node tail = dummy;
+        while (head1 != null && head2 != null) {
+            if (head1.data <= head2.data) {
+                tail.next = head1;
+                head1 = head1.next;
+            } else {
+                tail.next = head2;
+                head2 = head2.next;
+            }
+            tail = tail.next;
+        }
+        if (head1 != null)
+            tail.next = head1;
+        else
+            tail.next = head2;
+        return dummy.next;
+    }
+    static void display(Node head) {
+        while (head != null) {
+            System.out.print(head.data + " ");
+            head = head.next;
+        }
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Node head1 = null;
+        Node head2 = null;
+        int n1 = sc.nextInt();
+        for (int i = 0; i < n1; i++) {
+            head1 = insert(head1, sc.nextInt());
+        }
+        int n2 = sc.nextInt();
+        for (int i = 0; i < n2; i++) {
+            head2 = insert(head2, sc.nextInt());
+        }
+        Node result = merge(head1, head2);
+        display(result);
+    }
+}
