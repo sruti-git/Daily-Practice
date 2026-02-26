@@ -1,0 +1,96 @@
+implement a stack to support increment operation
+
+import java.util.*;
+class Node {
+    int data;
+    Node next;
+Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+class StackLL {
+    Node top;
+    void push(int data) {
+        Node newNode = new Node(data);
+        newNode.next = top;
+        top = newNode;
+    }
+    int pop() {
+        if (top == null) {
+            System.out.println("Stack Underflow");
+            return -1;
+        }
+        int value = top.data;
+        top = top.next;
+        return value;
+    }
+    void increment(int k, int val) {
+        if (top == null) return;
+        int count = 0;
+        Node temp = top;
+        while (temp != null) {
+            count++;
+            temp = temp.next;
+        }
+        int skip = count - k;
+        if (skip < 0) skip = 0;
+        temp = top;
+        int index = 0;
+        while (temp != null) {
+            if (index >= skip) {
+                temp.data += val;
+            }
+            index++;
+            temp = temp.next;
+        }
+    }
+    void display() {
+        if (top == null) {
+            System.out.println("Stack is empty");
+            return;
+        }
+        Node temp = top;
+        System.out.print("Stack: ");
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        StackLL stack = new StackLL();
+        int n = sc.nextInt();
+        for (int i = 0; i < n; i++) {
+            System.out.println("\n1.Push  2.Pop  3.Increment  4.Display");
+            int choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter value: ");
+                    int val = sc.nextInt();
+                    stack.push(val);
+                    break;
+                case 2:
+                    int popped = stack.pop();
+                    if (popped != -1)
+                        System.out.println("Popped: " + popped);
+                    break;
+                case 3:
+                    System.out.print("Enter k and increment value: ");
+                    int k = sc.nextInt();
+                    int inc = sc.nextInt();
+                    stack.increment(k, inc);
+                    break;
+                case 4:
+                    stack.display();
+                    break;
+                default:
+                    System.out.println("Invalid choice");
+            }
+        }
+        sc.close();
+    }
+}
