@@ -1,0 +1,121 @@
+Implement queue using two stacks
+
+import java.util.*;
+class Node {
+    int data;
+    Node next;
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+class StackLL {
+    Node top = null;
+    void push(int value) {
+        Node newNode = new Node(value);
+        newNode.next = top;
+        top = newNode;
+    }
+    int pop() {
+        if (top == null)
+            return -1;
+        int value = top.data;
+        top = top.next;
+        return value;
+    }
+    int peek() {
+        if (top == null)
+            return -1;
+        return top.data;
+    }
+    boolean isEmpty() {
+        return top == null;
+    }
+}
+class QueueUsingStacks {
+    StackLL stack1 = new StackLL();
+    StackLL stack2 = new StackLL();
+    void enqueue(int value) {
+        stack1.push(value);
+        System.out.println("Inserted: " + value);
+    }
+    void dequeue() {
+        if (stack1.isEmpty() && stack2.isEmpty()) {
+            System.out.println("Queue is Empty");
+            return;
+        }
+        if (stack2.isEmpty()) {
+            while (!stack1.isEmpty()) {
+                stack2.push(stack1.pop());
+            }
+        }
+        System.out.println("Deleted: " + stack2.pop());
+    }
+    void peek() {
+        if (stack1.isEmpty() && stack2.isEmpty()) {
+            System.out.println("Queue is Empty");
+            return;
+        }
+        if (stack2.isEmpty()) {
+            while (!stack1.isEmpty()) {
+                stack2.push(stack1.pop());
+            }
+        }
+        System.out.println("Front Element: " + stack2.peek());
+    }
+    void display() {
+        if (stack1.isEmpty() && stack2.isEmpty()) {
+            System.out.println("Queue is Empty");
+            return;
+        }
+        if (stack2.isEmpty()) {
+            while (!stack1.isEmpty()) {
+                stack2.push(stack1.pop());
+            }
+        }
+        Node temp = stack2.top;
+        while (temp != null) {
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+        System.out.println();
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        QueueUsingStacks queue = new QueueUsingStacks();
+        int choice, value;
+        do {
+            System.out.println("\n1.Enqueue");
+            System.out.println("2.Dequeue");
+            System.out.println("3.Peek");
+            System.out.println("4.Display");
+            System.out.println("5.Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter value: ");
+                    value = sc.nextInt();
+                    queue.enqueue(value);
+                    break;
+                case 2:
+                    queue.dequeue();
+                    break;
+                case 3:
+                    queue.peek();
+                    break;
+                case 4:
+                    queue.display();
+                    break;
+                case 5:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice");
+            }
+        } while (choice != 5);
+        sc.close();
+    }
+}
